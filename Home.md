@@ -12,4 +12,4 @@ LiuyunMu
 <br>
 [二、开门模块](https://github.com/WolffyAndy/Kinliufook/wiki/%E4%BA%8C%E3%80%81%E5%BC%80%E9%97%A8%E6%A8%A1%E5%9D%97)
 <br>
-[三、前端模块](https://github.com/WolffyAndy/Kinliufook/wiki/%E4%BA%8C%E3%80%81%E5%BC%80%E9%97%A8%E6%A8%A1%E5%9D%97)
+[三、前端模块](https://github.com/WolffyAndy/Kinliufook/wiki/%E4%B8%89%E3%80%81%E5%89%8D%E7%AB%AF%E6%A8%A1%E5%9D%97)
