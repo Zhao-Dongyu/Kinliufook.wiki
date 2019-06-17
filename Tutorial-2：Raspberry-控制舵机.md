@@ -1,11 +1,55 @@
-对舵机进行控制
+# 通信
 
-![pin](https://github.com/WolffyAndy/Kinliufook/blob/master/img/pin.jpg)
-
-socket通信流程
+## socket通信流程
 
 ![pin](https://github.com/WolffyAndy/Kinliufook/blob/master/img/socket.png)
 
+## 用到的函数
+
+socket()，建立socket
+
+bind()，绑定一个socket
+
+listen()，侦听一个socket
+
+accept()，接收一个socket连接请求
+
+connect()，发出一个socket连接请求
+
+send()/sendto()，用于TCP/UDP发送数据
+
+recv()/recvfrom()，用于TCP/UDP接收数据
+
+close()，关闭一个socket
+
+### 部分代码：
+
+    print("Starting socket: TCP...")
+    socket_tcp = socket.socket(socket.AF_INET, socket.SOCK_STREAM) 
+
+    print("TCP server listen @ %s:%d!" %(HOST_IP, HOST_PORT) )
+    host_addr = (HOST_IP, HOST_PORT)
+    socket_tcp.bind(host_addr)
+    socket_tcp.listen(1) 
+    while True:
+        print ('waiting for connection...')
+        socket_con, (client_ip, client_port) = socket_tcp.accept()
+        print("Connection accepted from %s." %client_ip)
+        socket_con.send("Welcome to RPi TCP server!")
+        while True:
+            ctlmsg=socket_con.recv(1024)
+            ……
+
+    socket_tcp.close()
+
+
+# 舵机
+
+舵机（英文叫Servo）：它由直流电机、减速齿轮组、传感器和控制电路组成的一套自动控制系统。通过发送信号，指定输出轴旋转角度。舵机一般而言都有最大旋转角度（比如180度。）与普通直流电机的区别主要在，直流电机是一圈圈转动的，舵机只能在一定角度内转动，不能一圈圈转（数字舵机可以在舵机模式和电机模式中切换，没有这个问题）。普通直流电机无法反馈转动的角度信息，而舵机可以。用途也不同，普通直流电机一般是整圈转动做动力用，舵机是控制某物体转动一定角度用（比如机器人的关节）。
+
+对舵机进行控制
+
+![pin](https://github.com/WolffyAndy/Kinliufook/blob/master/img/pin.jpg)
 
 附录树莓派代码：
 
