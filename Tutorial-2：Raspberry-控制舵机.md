@@ -2,6 +2,11 @@
 
 ![pin](https://github.com/WolffyAndy/Kinliufook/blob/master/img/pin.jpg)
 
+socket通信流程
+
+![pin](https://github.com/WolffyAndy/Kinliufook/blob/master/img/socket.png)
+
+
 附录树莓派代码：
 
     import socket
