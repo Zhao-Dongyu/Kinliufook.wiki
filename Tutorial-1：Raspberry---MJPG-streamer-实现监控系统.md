@@ -8,7 +8,8 @@ MJPG-streamer的安装，参考了[树莓派上MJPG-streamer的安装过程](htt
 
 MJPG-streamer是一个优秀的开源project，它可以通过HTTP的方式访问linux上面的兼容摄像头，从而做到远程视频传输的效果。
 
-主函数
+## 主函数
+
 在main函数里面首先是实现命令输入解析，对一些信号的处理，主要是SIG_PIPE和SIG_INT：
 
     /* ignore SIGPIPE (send by OS if transmitting to closed TCP sockets) */
@@ -19,6 +20,29 @@ MJPG-streamer是一个优秀的开源project，它可以通过HTTP的方式访�
         LOG("could not register signal handler\n");
         closelog();
         exit(EXIT_FAILURE);
+    }
+
+忽略掉SIG_PIPE信号，做Linux通信的一般都这么做，否则当出现Pipe broken时，程序会自动退出。 
+然后就是为SIG_INT添加处理函数。
+
+## 数据采集
+
+对摄像头参数设置和初始化，设置的参数，有摄像头设备，采集的分辨率，采集速度、格式以及压缩的JPEG的质量。
+
+根据不同的数据格式，分别拷入到不同的buffer中，根据采集的数据格式判断是否需要压缩为JPEG。
+
+    /*
+    * If capturing in YUV mode convert to JPEG now.
+    * This compression requires many CPU cycles, so try to avoid YUV format.
+    * Getting JPEGs straight from the webcam, is one of the major advantages of
+    * Linux-UVC compatible devices.
+    */
+    if (videoIn->formatIn == V4L2_PIX_FMT_YUYV) {
+        DBG("compressing frame\n");
+        pglobal->size = compress_yuyv_to_jpeg(videoIn, pglobal->buf, videoIn->framesizeIn, gquality);
+    } else {
+        DBG("copying frame\n");
+        pglobal->size = memcpy_picture(pglobal->buf, videoIn->tmpbuffer, videoIn->buf.bytesused);
     }
 
 
