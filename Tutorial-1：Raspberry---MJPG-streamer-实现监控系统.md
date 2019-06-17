@@ -8,6 +8,21 @@ MJPG-streamer的安装，参考了[树莓派上MJPG-streamer的安装过程](htt
 
 MJPG-streamer是一个优秀的开源project，它可以通过HTTP的方式访问linux上面的兼容摄像头，从而做到远程视频传输的效果。
 
+主函数
+在main函数里面首先是实现命令输入解析，对一些信号的处理，主要是SIG_PIPE和SIG_INT：
+
+    /* ignore SIGPIPE (send by OS if transmitting to closed TCP sockets) */
+    signal(SIGPIPE, SIG_IGN);
+
+    /* register signal handler for <CTRL>+C in order to clean up */
+    if (signal(SIGINT, signal_handler) == SIG_ERR) {
+        LOG("could not register signal handler\n");
+        closelog();
+        exit(EXIT_FAILURE);
+    }
+
+
+
 # Steps
 
 此处摄像头建议选取USB摄像头，如罗技。采用树莓派官方摄像头会多几个步骤。
