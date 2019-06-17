@@ -8,7 +8,7 @@ MJPG-streamer的安装，参考了[树莓派上MJPG-streamer的安装过程](htt
 
 MJPG-streamer是一个优秀的开源project，它可以通过HTTP的方式访问linux上面的兼容摄像头，从而做到远程视频传输的效果。
 
-## 主函数
+## 1.主函数
 
 在main函数里面首先是实现命令输入解析，对一些信号的处理，主要是SIG_PIPE和SIG_INT：
 
@@ -25,7 +25,7 @@ MJPG-streamer是一个优秀的开源project，它可以通过HTTP的方式访�
 忽略掉SIG_PIPE信号，做Linux通信的一般都这么做，否则当出现Pipe broken时，程序会自动退出。 
 然后就是为SIG_INT添加处理函数。
 
-## 数据采集
+## 2.数据采集
 
 对摄像头参数设置和初始化，设置的参数，有摄像头设备，采集的分辨率，采集速度、格式以及压缩的JPEG的质量。
 
@@ -45,6 +45,25 @@ MJPG-streamer是一个优秀的开源project，它可以通过HTTP的方式访�
         pglobal->size = memcpy_picture(pglobal->buf, videoIn->tmpbuffer, videoIn->buf.bytesused);
     }
 
+## 3.数据传输
+
+run函数中，创建了服务器thread
+
+    /* create thread and pass context to thread function */
+    pthread_create(&(servers[id].threadID), NULL, server_thread, &(servers[id]));
+    pthread_detach(servers[id].threadID);
+
+pthread_detach()即主线程与子线程分离，子线程结束后，资源自动回收。在线程函数头加上 pthread_detach(pthread_self())的话，线程状态改变，在函数尾部直接 pthread_exit线程就会自动退出。省去了给线程擦屁股的麻烦。
+
+设置的最多listen 10个client，为accept的每一个client创建单独的线程，用于处理请求和发送数据。
+
+在send_stream中，发送已经处理好的JPEG数据流：
+
+    memcpy(frame, pglobal->buf, frame_size);
+    DBG("got frame (size: %d kB)\n", frame_size / 1024);
+
+    DBG("sending frame\n");
+    if( write(fd, frame, frame_size) < 0 ) break;
 
 
 # Steps
