@@ -80,10 +80,10 @@ close()，关闭一个socket
         pwm.start(0)
         time.sleep(1)
 
-修改PWM占空比，操控舵机
+修改PWM占空比，操控舵机。本舵机为0.5~1.5ms，故公式为angle/18. + 2.5
 
     def setServoAngle(angle):
-        dutyCycle = angle/18. +3
+        dutyCycle = angle/18. +2.5
         pwm.ChangeDutyCycle(dutyCycle)
         time.sleep(1)
 
