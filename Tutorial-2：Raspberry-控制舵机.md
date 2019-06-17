@@ -105,7 +105,7 @@ close()，关闭一个socket
         time.sleep(1)
 
     def setServoAngle(angle):
-        dutyCycle = angle/18. +3
+        dutyCycle = angle/18. + 2.5
         pwm.ChangeDutyCycle(dutyCycle)
         time.sleep(1)
 
